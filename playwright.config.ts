@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 import { loadEnvFile } from "node:process";
 
 loadEnvFile(".env.local");
+if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")) throw new Error("Tests change data. Point .env.local at a local Supabase first.");
 const mock = "http://127.0.0.1:4555";
 const PORT = 3100;
 
