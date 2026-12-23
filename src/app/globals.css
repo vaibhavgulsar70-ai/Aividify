@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #05060d;
+  --color-navy: #0a0f24;
+  --color-panel: #0f1530;
+  --color-raised: #182044;
+  --color-line: #232c57;
+  --color-ink: #eef1ff;
+  --color-soft: #a3acd3;
+  --color-faint: #7d87b3;
+  --color-violet: #9a6bff;
+  --color-blue: #2f7bff;
+  --color-good: #37d6a0;
+  --color-warn: #ffc05c;
+  --color-bad: #ff7185;
+  --font-sans: "Red Hat Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Red Hat Display Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Red Hat Mono Variable", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-rise: rise 0.5s var(--ease-out) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+}
+
+:root { color-scheme: dark; }
+
+@layer base {
+  html { background: var(--color-void); scroll-padding-top: 5rem; }
+  body {
+    min-height: 100dvh;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    background: var(--color-void);
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.015em; }
+  button, summary, label[for], select, input[type="range"], input[type="checkbox"] { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; }
+  ::selection { background: rgb(154 107 255 / 0.4); }
+  input[type="range"] { accent-color: var(--color-violet); }
+}
+
+/* The app sits on navy with two far-off lights, so the glass panels have something to pick up. */
+.studio-ground {
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(47 123 255 / 0.16), transparent 70%),
+    radial-gradient(50rem 40rem at 0% 0%, rgb(154 107 255 / 0.14), transparent 70%),
+    linear-gradient(#070a18, var(--color-void) 60rem);
+}
+
+@utility glass {
+  background: linear-gradient(160deg, rgb(24 32 68 / 0.72), rgb(12 17 40 / 0.72));
+  border: 1px solid rgb(148 163 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+@utility field {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-line);
+  background: rgb(5 6 13 / 0.6);
+  padding: 0.625rem 0.75rem;
+  color: var(--color-ink);
+  transition: border-color 0.15s;
+  &::placeholder { color: var(--color-faint); }
+  &:hover { border-color: #37437c; }
+  &:focus { border-color: var(--color-violet); }
+}
+@utility accent-fill {
+  background: linear-gradient(100deg, #8a56f7, #2f6dfb);
+}
+
+/* Honest waiting: the bar moves, but it never claims a percentage. */
+.working { position: relative; overflow: hidden; }
+.working::after {
+  content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, var(--color-violet), var(--color-blue), transparent);
+  animation: sweep 1.6s ease-in-out infinite;
+}
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
