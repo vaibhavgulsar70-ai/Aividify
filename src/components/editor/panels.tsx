@@ -104,7 +104,7 @@ export function CaptionPanel({ doc, change, select, now, name }: PanelProps & { 
     const captions = parseCaptions(await f.text(), uid).slice(0, 1000);
     if (!captions.length) return void toast.error(new Error("No captions found. Use an SRT or VTT file."));
     change((d) => ({ ...d, captions }));
-    toast.success(`${captions.length} captions added.`);
+    toast.success(`${captions.length} ${captions.length === 1 ? "caption" : "captions"} added.`);
   };
   const save = () => {
     const a = document.createElement("a");

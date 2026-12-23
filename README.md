@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aividify
 
-## Getting Started
+An AI video studio: text, image and video to video, character animation, stories, ads, a browser editor, credits, plans and an admin dashboard. Built with Next.js, Supabase, Stripe and the fal, Replicate and Runway APIs.
 
-First, run the development server:
+- [What works and what needs setup](docs/STATUS.md)
+- [Go live](docs/DEPLOYMENT.md)
+- [Add or change AI models](docs/PROVIDERS.md)
+
+## Run it on your computer
+
+You need Node 22 or newer and Docker.
 
 ```bash
+npm install
+npx supabase start          # local database, sign-in, storage and mail
+cp .env.example .env.local  # paste in the URL and keys that the last command printed
+npm run secrets             # prints ENCRYPTION_KEY and CRON_SECRET for .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and register. The confirmation email lands in the local mail viewer at http://127.0.0.1:54324. Then make yourself an admin and add a provider key under **Admin > Providers**:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run admin:grant -- you@example.com
+npm run worker              # second terminal: moves queued generations along
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Until a provider key is saved, every model says that it is unavailable. The app never shows a stand-in video.
 
-## Learn More
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+The tests use the local Supabase and a stand-in provider server that only exists in `tests/`. They create and change data, so never point them at production.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm test                         # credits, queue, refunds, webhooks, access rules
+npm run build && npm run test:e2e  # main workflows in Chrome (needs ffmpeg)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The browser tests overwrite provider keys in the local database.
 
-## Deploy on Vercel
+## Where things are
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Path | What it holds |
+| --- | --- |
+| `src/app` | Pages and API routes |
+| `src/lib/providers` | One adapter per AI provider |
+| `src/lib/jobs` | Creating, running, finishing and refunding generations |
+| `src/lib/editor` | Timeline model, live preview, export |
+| `supabase/migrations` | Tables, access policies, credit functions, starting plans and models |

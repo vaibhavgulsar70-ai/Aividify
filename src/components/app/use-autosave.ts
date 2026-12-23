@@ -6,7 +6,8 @@ export type SaveState = "saved" | "saving" | "unsaved" | "error";
 
 /** Saves `value` shortly after it stops changing. `flush` saves at once and resolves when it is stored. */
 export function useAutosave<T>(value: T, save: (value: T) => Promise<unknown>, delay = 1200) {
-  const [state, setState] = useState<SaveState>("saved");
+  const [phase, setPhase] = useState<"idle" | "saving" | "error">("idle");
+  const [done, setDone] = useState(value);
   const stored = useRef(value);
   const latest = useRef(value);
   const saver = useRef(save);
@@ -17,13 +18,14 @@ export function useAutosave<T>(value: T, save: (value: T) => Promise<unknown>, d
     chain.current = chain.current.catch(() => undefined).then(async () => {
       const next = latest.current;
       if (next === stored.current) return;
-      setState("saving");
+      setPhase("saving");
       try {
         await saver.current(next);
         stored.current = next;
-        setState(latest.current === next ? "saved" : "unsaved");
+        setDone(next);
+        setPhase("idle");
       } catch (error) {
-        setState("error");
+        setPhase("error");
         toast.error(error);
         throw error;
       }
@@ -33,7 +35,7 @@ export function useAutosave<T>(value: T, save: (value: T) => Promise<unknown>, d
 
   useEffect(() => {
     if (value === stored.current) return;
-    const timer = setTimeout(() => { setState((s) => (s === "saving" ? s : "unsaved")); flush().catch(() => undefined); }, delay);
+    const timer = setTimeout(() => flush().catch(() => undefined), delay);
     return () => clearTimeout(timer);
   }, [value, delay, flush]);
 
@@ -42,6 +44,7 @@ export function useAutosave<T>(value: T, save: (value: T) => Promise<unknown>, d
     addEventListener("beforeunload", warn);
     return () => removeEventListener("beforeunload", warn);
   }, []);
+  const state: SaveState = phase !== "idle" ? phase : value === done ? "saved" : "unsaved";
   return { state, flush };
 }
 

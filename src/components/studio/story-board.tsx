@@ -78,7 +78,8 @@ export function StoryBoard({ projectId, initialName, initialData, initialScenes,
     const next = scenes.find((s) => s.id === queue[0]);
     if (!queue.length || starting.current || active >= plan.max_concurrent_jobs) return;
     starting.current = true;
-    (next ? generate(next) : Promise.resolve())
+    Promise.resolve()
+      .then(() => next && generate(next))
       .then(() => { starting.current = false; setQueue((q) => q.slice(1)); })
       .catch((error) => { starting.current = false; setQueue([]); toast.error(error); });
   });

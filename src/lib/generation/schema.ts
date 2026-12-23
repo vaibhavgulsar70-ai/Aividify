@@ -47,7 +47,7 @@ export const requestMapSchema = z.strictObject({
 });
 export type RequestMap = z.infer<typeof requestMapSchema>;
 
-export const creditsSchema = z.record(z.enum(RESOLUTIONS.map(String)), z.number().positive().max(10000));
+export const creditsSchema = z.partialRecord(z.enum(RESOLUTIONS.map(String)), z.number().positive().max(10000));
 export type CreditsPerSecond = Record<string, number>;
 
 export interface ModelView {

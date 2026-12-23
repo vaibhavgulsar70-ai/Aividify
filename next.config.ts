@@ -20,6 +20,7 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["mediabunny"],
   poweredByHeader: false,
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },

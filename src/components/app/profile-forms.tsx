@@ -44,6 +44,8 @@ export function DeleteAccount() {
     setError(null);
     try {
       await api("/api/profile", { method: "DELETE", body: { password } });
+      // A full load, so nothing from the old session stays in memory.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       location.assign("/");
     } catch (problem) {
       setError((problem as Error).message);

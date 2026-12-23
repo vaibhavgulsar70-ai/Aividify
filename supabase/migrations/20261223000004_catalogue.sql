@@ -4,13 +4,13 @@
 
 insert into public.plans (id, name, tagline, price_cents, monthly_credits, daily_generations, max_concurrent_jobs, max_resolution, max_duration, model_ids, features, contact_sales, sort) values
   ('free', 'Free', 'Try the studio', 0, 50, 5, 1, 720, 5, array['wan-2.5','runway-gen4-turbo'],
-    array['Text and image to video','Up to 720p','Full video editor'], false, 1),
+    array['Text and image to video','Two starter models','Full video editor'], false, 1),
   ('starter', 'Starter', 'For regular posting', 1200, 800, 30, 2, 1080, 10, null,
-    array['Every generation workflow','Up to 1080p','Story and ad builders'], false, 2),
+    array['Every generation workflow','Every connected model','Full video editor'], false, 2),
   ('creator', 'Creator', 'For channels and freelancers', 2900, 2000, 80, 4, 1080, 15, null,
-    array['Longer shots, up to 15 seconds','4 generations at once','Every connected model'], false, 3),
+    array['Every generation workflow','Every connected model','Up to 80 generations a day'], false, 3),
   ('professional', 'Professional', 'For studios and agencies', 7900, 5600, 250, 8, 2160, 30, null,
-    array['Up to 4K where the model allows','Shots up to 30 seconds','8 generations at once'], false, 4),
+    array['4K on models that support it','Every connected model','Up to 250 generations a day'], false, 4),
   ('enterprise', 'Enterprise', 'Volume and custom limits', 0, 20000, 2000, 20, 2160, 30, null,
     array['Custom credit volume','Limits set for your team','Direct support'], true, 5);
 

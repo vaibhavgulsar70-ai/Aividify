@@ -1,4 +1,5 @@
 import "server-only";
+import { resolutionLabel } from "@/lib/format";
 import { adminDb } from "@/lib/supabase/admin";
 import type { Plan } from "@/lib/types";
 import type { ModelView } from "./schema";
@@ -20,7 +21,7 @@ export async function getCatalog(plan: Plan): Promise<ModelView[]> {
         : plan.model_ids && !plan.model_ids.includes(m.id)
           ? `Not in the ${plan.name} plan`
           : Math.min(...m.capabilities.resolutions) > plan.max_resolution
-            ? `Needs a plan with ${Math.min(...m.capabilities.resolutions)}p`
+            ? `Needs a plan with ${resolutionLabel(Math.min(...m.capabilities.resolutions))}`
             : null;
     return {
       id: m.id, name: m.name, description: m.description, provider: provider.name, modes: m.modes,

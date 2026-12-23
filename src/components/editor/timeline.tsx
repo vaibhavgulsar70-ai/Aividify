@@ -144,7 +144,7 @@ export function Timeline({ doc, change, player, selection, onSelect, scale }: {
 
   return (
     <div ref={scroller} className="relative overflow-x-auto rounded-b-2xl select-none" onPointerDown={(e) => e.target === e.currentTarget && onSelect(null)}>
-      <div className="relative" style={{ width: span * scale + 44 }}>
+      <div className="relative min-w-full" style={{ width: span * scale + 44 }}>
         <div className="relative ml-11 h-7 cursor-pointer touch-none" onPointerDown={scrub}>
           {Array.from({ length: Math.ceil(span / tick) }, (_, i) => (
             <span key={i} className="pointer-events-none absolute bottom-1 border-l border-line pl-1.5 text-xs text-faint tabular-nums" style={{ left: i * tick * scale }}>{clock(i * tick)}</span>

@@ -71,7 +71,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   }, [open]);
   return (
     <dialog ref={ref} onClose={onClose} onClick={(e) => e.target === ref.current && onClose()} aria-label={title}
-      className={clsx("m-auto max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl border border-line bg-navy p-0 text-ink backdrop:bg-void/80 backdrop:backdrop-blur-sm", wide ? "max-w-4xl" : "max-w-lg")}>
+      className={clsx("m-auto max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl border border-line bg-navy p-0 text-left text-ink backdrop:bg-void/80 backdrop:backdrop-blur-sm", wide ? "max-w-4xl" : "max-w-lg")}>
       {open && (
         <div className="p-6">
           <div className="mb-4 flex items-start justify-between gap-4">

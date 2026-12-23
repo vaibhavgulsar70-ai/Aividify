@@ -81,7 +81,7 @@ export async function exportVideo(doc: EditorDoc, onProgress: (share: number, st
   const sources = [...doc.clips, ...doc.audio];
   for (const [i, item] of sources.entries()) {
     if (inputs.has(item.source.id)) continue;
-    const response = await fetch(sourceUrl(item.source), { signal }).catch((error) => { signal.throwIfAborted(); throw new Error(`“${item.name}” couldn't be downloaded. ${(error as Error).message}`); });
+    const response = await fetch(sourceUrl(item.source), { signal, cache: "no-store" }).catch((error) => { signal.throwIfAborted(); throw new Error(`“${item.name}” couldn't be downloaded. ${(error as Error).message}`); });
     if (!response.ok) throw new Error(`“${item.name}” is missing. Remove it from the timeline and export again.`);
     inputs.set(item.source.id, new Input({ source: new BlobSource(await response.blob()), formats: ALL_FORMATS }));
     onProgress((0.15 * (i + 1)) / sources.length, "Loading your clips");
